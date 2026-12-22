@@ -13,7 +13,6 @@ body { margin: 0; color: var(--tinta); font: 400 1.2rem/1.6 var(--texto); overfl
 .bloqueado { overflow: hidden; height: 100vh; height: 100dvh; }
 img { display: block; }
 h1, h2, p { margin: 0; text-wrap: balance; }
-h2, h3, .btn, .hora, legend, label, dd, #pista { font-variant-ligatures: no-common-ligatures; }
 h2 { font: 400 clamp(2.9rem, 12.6vw, 4.4rem)/1.12 var(--guion); color: var(--cafe); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 11px 30px 13px; border: 1px solid var(--cafe); border-radius: 999px; background: rgba(253,250,241,.9); color: var(--cafe); font: 400 1.1rem/1.2 var(--caps); text-decoration: none; cursor: pointer; transition: background .25s, color .25s, transform .15s ease-out; -webkit-tap-highlight-color: transparent; }
@@ -59,7 +58,7 @@ h2 { font: 400 clamp(2.9rem, 12.6vw, 4.4rem)/1.12 var(--guion); color: var(--caf
 .lema { visibility: hidden; } .abierta .lema { visibility: visible; }
 .tono { position: absolute; inset: 0; mix-blend-mode: multiply; background: radial-gradient(ellipse 34% 52% at 50% 45%, rgba(255,246,232,0) 30%, rgba(238,208,176,.5) 100%); }
 .abrir { position: absolute; inset: 0; z-index: 2; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-#pista { position: absolute; left: 50%; bottom: max(9%, 58px); translate: -50% 0; padding: 13px 26px; background: rgba(255,253,249,.94); border: 1px solid var(--cafe); border-radius: 999px; color: var(--cafe); font: 400 1.1rem/1.2 var(--caps); white-space: nowrap; }
+#pista { display: inline-block; padding: 9px 24px 11px; border: 1px solid var(--cafe); border-radius: 999px; color: var(--cafe); font: 400 1.05rem/1.2 var(--caps); white-space: nowrap; }
 .abrir:focus-visible #pista { outline: 2px solid var(--oro-tinta); }
 .petalos { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 21; pointer-events: none; }
 
@@ -165,3 +164,9 @@ section { position: relative; text-align: center; }
 .cierre .firma { color: #6a4d22; }
 :is(h2, h3, .btn, .hora, legend, label, dd, #pista) { font-variant-ligatures: no-common-ligatures !important; }
 @media (max-width: 759px) { .bosque { object-position: 13% 50%; } }
+
+/* Placa sobre las puertas */
+#aviso { --r: 17px; position: absolute; left: 0; right: 0; bottom: max(4.5svh, 22px); width: min(80vw, 340px); margin-inline: auto; padding: 25px 28px 26px; text-align: center; color: var(--cafe); filter: drop-shadow(0 10px 20px rgba(80,58,34,.3)); }
+#aviso::before { inset: 6px; } #aviso::after { inset: 7px; }
+#aviso-nombre { display: block; font: 400 2.15rem/1.12 var(--guion); color: #6a4d22; text-wrap: balance; margin-bottom: 5px; }
+#aviso-frase { display: block; font: italic 400 1.14rem/1.38 var(--titulo); text-wrap: balance; margin-bottom: 15px; }

@@ -14,6 +14,7 @@ window.EVENTO = {
   horaTexto: "5:00 PM",
   confirmarAntesDe: "15 de septiembre",
 
+  puertas: "Detrás de estas puertas comienza nuestra historia",   // frase sobre las puertas
   apertura: "Una historia de amor que merece ser celebrada",
   mensaje: "Con la alegría de compartir este momento, te invitamos a celebrar nuestra boda.",
 

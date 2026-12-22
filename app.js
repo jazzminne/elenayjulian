@@ -15,6 +15,7 @@
   const [novia, novio] = E.novios;
   document.title = `${novia} & ${novio} · Nuestra boda`;
   if (invitado) { texto("para", `Para ${invitado.nombre}`).hidden = false; texto("reservados", varios ? `Reservamos ${invitado.lugares} lugares para ustedes.` : "Reservamos un lugar para ti.").hidden = false; }
+  texto("aviso-frase", E.puertas || ""); if (invitado) texto("aviso-nombre", invitado.nombre).hidden = false;
   texto("lema-texto", E.apertura); texto("novia", novia); texto("novio", novio); texto("mensaje", varios ? E.mensaje.replace("te invitamos", "los invitamos") : E.mensaje);
   texto("fecha-corta", E.fechaTexto.replace(/^\S+\s/, "")); texto("d-fecha", E.fechaTexto); texto("d-hora", E.horaTexto);
   texto("d-ceremonia", E.ceremonia); texto("d-recepcion", E.recepcion); texto("d-direccion", E.direccion);
@@ -138,18 +139,18 @@
     const cerca = Math.min(1.3, Math.max(1.17, innerWidth / (alto * 0.457))), z = (s) => alto * 1.6 * (1 - 1 / s);
     gsap.set(".c-guirnalda", { z: alto * 0.035, scale: 0.98 });
     gsap.set("#fachada", { z: z(cerca) });
-    gsap.set("#lema > *", { opacity: 0, y: 16 }); gsap.set("#pista", { opacity: 0 });
+    gsap.set("#lema > *", { opacity: 0, y: 16 }); gsap.set("#aviso", { opacity: 0 });
     const lista = Promise.race([Promise.all($$("#fachada img").map((i) => i.decode().catch(() => {}))), espera(5000)]);
     // al llegar, las puertas ceden un poco y se asoma la luz
     const asomo = gsap.timeline({ paused: true })
       .to(".gira", { rotationY: 19, duration: 2.6, ease: "power2.inOut" }, 0.7)
-      .to("#pista", { opacity: 1, duration: 0.9, ease: "power1.out" }, 1.3)
+      .to("#aviso", { opacity: 1, duration: 1.2, ease: "power1.out" }, 1.3)
       .add(() => petalos.cantidad(innerWidth > 700 ? 14 : 9), 1.2);
     lista.then(() => asomo.play());
 
     const tl = gsap.timeline({ paused: true });
     // las puertas giran sobre sus bisagras, hacia el jardín
-    tl.to("#pista", { opacity: 0, duration: 0.4 }, 0)
+    tl.to("#aviso", { opacity: 0, duration: 0.6 }, 0)
       .fromTo(".sombra", { opacity: 0 }, { opacity: 0.55, duration: 4.6, ease: "power1.inOut" }, 0)
       .to(".gira", { rotationY: 86, duration: 4.8, ease: "power2.inOut", stagger: 0.1 }, 0)
       .fromTo(".luz", { opacity: 1 }, { opacity: 0.4, duration: 5, ease: "power1.inOut" }, 0.8)
