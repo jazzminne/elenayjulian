@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Elena & Julián · Nuestra boda</title>
+  <meta name="description" content="Con la alegría de compartir este momento, te invitamos a celebrar nuestra boda.">
+  <meta property="og:title" content="Elena & Julián · Nuestra boda">
+  <meta property="og:description" content="Una historia de amor que merece ser celebrada.">
+  <meta name="theme-color" content="#f8f2e1">
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display+SC&family=Playfair+Display:ital@0;1&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="bloqueado">
+
+<!-- ============ APERTURA: las puertas y el jardín ============ -->
+<div class="intro" id="intro">
+  <div class="cuadro" id="cuadro" aria-hidden="true">
+    <div class="jardin" id="jardin">
+      <img class="capa c-fondo" src="arte/j-fondo.webp" alt="">
+      <i class="bruma"></i>
+      <picture><source media="(max-aspect-ratio: 1/1)" srcset="arte/j-medio-m.webp"><img class="capa c-medio" src="arte/j-medio.webp" alt=""></picture>
+      
+      <i class="luz"></i>
+      
+      <picture><source media="(max-aspect-ratio: 1/1)" srcset="arte/j-arco-m.webp"><img class="capa c-arco" src="arte/j-arco.webp" alt=""></picture><span class="capa c-velas"></span>
+      <img class="capa c-cerca" src="arte/j-cerca.webp" alt="">
+      <i class="tono"></i>
+    </div>
+    <div class="fachada" id="fachada">
+      <div class="hoja izq"><div class="gira"><img src="arte/hoja.webp" alt=""><i class="sombra"></i><img class="flores" src="arte/hoja-flores.webp" alt=""></div></div>
+      <div class="hoja der"><div class="gira"><img src="arte/hoja.webp" alt=""><i class="sombra"></i><img class="flores" src="arte/hoja-flores.webp" alt=""></div></div>
+      <picture><source media="(max-aspect-ratio: 1/1)" srcset="arte/muro-m.webp"><img class="capa c-muro" src="arte/muro.webp" alt=""></picture>
+      <picture><source media="(max-aspect-ratio: 1/1)" srcset="arte/guirnalda-m.webp"><img class="capa c-guirnalda" src="arte/guirnalda.webp" alt=""></picture>
+    </div>
+  </div>
+  <button class="abrir" id="abrir" type="button"><span id="pista">Toca para abrir</span></button>
+  <div class="lema" id="lema">
+    <p class="para" id="para" hidden></p>
+    <h1 class="nombres" id="nombres"><span id="novia"></span><i>&amp;</i><span id="novio"></span></h1>
+    <p class="fecha-corta" id="fecha-corta"></p>
+  </div>
+</div>
+<canvas class="petalos" id="petalos" aria-hidden="true"></canvas>
+
+<main class="pagina" id="pagina">
+
+  <!-- ===== Carta ===== -->
+  <section class="carta" id="carta">
+    <h2 class="aparece" id="lema-texto"></h2>
+    <p class="mensaje aparece" id="mensaje"></p>
+    <p class="reservados aparece" id="reservados" hidden></p>
+  </section>
+
+  <!-- ===== Nuestra historia ===== -->
+  <section class="historia" id="historia">
+    <figure class="retrato aparece">
+      <div class="arco-foto"><img id="historia-foto" alt="" loading="lazy"></div>
+      <img class="ramo" src="arte/borde-b.webp" alt="" loading="lazy">
+    </figure>
+    <div class="historia-texto">
+      <h2 class="aparece">Nuestra historia</h2>
+      <p class="aparece" id="historia-texto"></p>
+    </div>
+  </section>
+
+  <!-- ===== Padres y padrinos ===== -->
+  <section class="con-ovalo familia" id="familia">
+    <img class="borde ba" src="arte/borde-a.webp" alt="" aria-hidden="true" loading="lazy"><img class="borde bb" src="arte/borde-b.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="ovalo">
+    <h2 class="aparece">Con la bendición de</h2>
+    <dl class="padres" id="padres"></dl>
+    </div>
+  </section>
+
+  <!-- ===== Calendario y cuenta regresiva ===== -->
+  <section class="cuenta" id="cuenta">
+    <h2 class="aparece" id="cuenta-titulo">Falta muy poco</h2>
+    <p class="cal-mes aparece" id="cal-mes"></p>
+    <div class="cal-dias aparece" id="cal-dias"></div>
+    <div class="reloj aparece" id="reloj" role="timer" aria-live="off">
+      <div><b id="c-dias">0</b><small>días</small></div><div><b id="c-horas">0</b><small>horas</small></div><div><b id="c-min">0</b><small>minutos</small></div><div><b id="c-seg">0</b><small>segundos</small></div>
+    </div>
+  </section>
+
+  <!-- ===== Detalles ===== -->
+  <section class="detalles" id="detalles">
+    <img class="bosque" src="arte/j-fondo.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="placa">
+      <h2 class="aparece">Nuestro gran día</h2>
+      <p class="d-fecha aparece" id="d-fecha"></p>
+      <p class="d-hora aparece" id="d-hora"></p>
+      <dl class="lugares">
+        <div class="aparece"><dt>Ceremonia</dt><dd id="d-ceremonia"></dd></div>
+        <div class="aparece"><dt>Recepción</dt><dd id="d-recepcion"></dd></div>
+        <div class="aparece ancho"><dt>Dirección</dt><dd class="dir" id="d-direccion"></dd></div>
+      </dl>
+      <div class="botones aparece">
+        <a class="btn lleno" id="btn-mapa" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <a class="btn" id="btn-cal" target="_blank" rel="noopener">Agregar al calendario</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Programa ===== -->
+  <section class="con-ovalo programa" id="programa">
+    <img class="borde ba" src="arte/borde-a.webp" alt="" aria-hidden="true" loading="lazy"><img class="borde bb" src="arte/borde-b.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="ovalo">
+    <h2 class="aparece">Programa</h2>
+    <ol id="programa-lista"></ol>
+    </div>
+  </section>
+
+  <!-- ===== Vestimenta ===== -->
+  <section class="vestimenta" id="vestimenta">
+    <div class="portico">
+      <h2 class="aparece">Vestimenta</h2>
+      <p class="vest-tipo aparece" id="vest-tipo"></p>
+      <p class="aparece" id="vest-texto"></p>
+      <div class="colores aparece" id="vest-colores" role="img" aria-label="Colores sugeridos"></div>
+    </div>
+  </section>
+
+  <!-- ===== Galería ===== -->
+  <section class="galeria" id="galeria">
+    <h2 class="aparece">Nuestros momentos</h2>
+    <div class="fotos" id="fotos"></div>
+  </section>
+
+  <!-- ===== Mesa de regalos ===== -->
+  <section class="con-ovalo regalos" id="regalos">
+    <img class="borde ba" src="arte/borde-a.webp" alt="" aria-hidden="true" loading="lazy"><img class="borde bb" src="arte/borde-b.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="ovalo">
+    <h2 class="aparece">Mesa de regalos</h2>
+    <p class="regalos-texto aparece" id="regalos-texto"></p>
+    <div class="mesas" id="mesas"></div>
+    </div>
+  </section>
+
+  <!-- ===== Confirmación ===== -->
+  <section class="confirmar" id="confirmar">
+    <h2 class="aparece">Confirma tu asistencia</h2>
+    <p class="limite aparece" id="rsvp-limite"></p>
+    <form class="form aparece" id="form" novalidate>
+      <div class="campo">
+        <label for="f-nombre">Nombre completo</label>
+        <input id="f-nombre" type="text" autocomplete="name" maxlength="80" aria-describedby="e-nombre">
+        <p class="error" id="e-nombre" aria-live="polite"></p>
+      </div>
+      <fieldset class="campo">
+        <legend>¿Nos acompañas?</legend>
+        <label class="opcion"><input type="radio" name="va" value="si" aria-describedby="e-va"><span id="op-si">Sí, ahí estaré</span></label>
+        <label class="opcion"><input type="radio" name="va" value="no"><span id="op-no">No podré asistir</span></label>
+        <p class="error" id="e-va" aria-live="polite"></p>
+      </fieldset>
+      <div class="campo" id="campo-acomp" hidden>
+        <label for="f-acomp">Acompañantes</label>
+        <select id="f-acomp"></select>
+        <p class="ayuda" id="ayuda-acomp"></p>
+      </div>
+      <fieldset class="campo" id="campo-bebidas" hidden>
+        <legend>¿Con qué te gustaría brindar? <small>(puedes elegir varias)</small></legend>
+        <div class="bebidas" id="bebidas"></div>
+      </fieldset>
+      <div class="campo" id="campo-restr" hidden>
+        <label for="f-restr">Alergias o dieta especial <small>(opcional)</small></label>
+        <input id="f-restr" type="text" maxlength="160" autocomplete="off">
+      </div>
+      <button class="btn lleno" id="enviar" type="submit">Enviar respuesta</button>
+      <p class="error" id="e-envio" aria-live="polite"></p>
+    </form>
+    <div class="gracias" id="gracias" tabindex="-1" hidden>
+      <p class="gracias-titulo" id="gracias-titulo"></p>
+      <p id="gracias-texto"></p>
+      <button class="btn" id="cambiar" type="button">Cambiar mi respuesta</button>
+    </div>
+  </section>
+
+  <!-- ===== Despedida ===== -->
+  <section class="cierre">
+    <img class="bosque" src="arte/j-fondo.webp" alt="" aria-hidden="true" loading="lazy">
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="arte/j-arco-m.webp"><img class="cierre-arco" src="arte/j-arco.webp" alt="" aria-hidden="true" loading="lazy"></picture>
+    <div class="cierre-texto">
+      <p class="aparece" id="despedida"></p>
+      <p class="firma aparece" id="firma"></p>
+    </div>
+  </section>
+  <footer class="creditos"><button class="otra-vez" id="otra-vez" type="button">Volver a abrir las puertas</button>Invitación digital por <span>Lunaria</span></footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="evento.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
